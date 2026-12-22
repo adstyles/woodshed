@@ -1,0 +1,25 @@
+import { state, save } from './store.js';
+import { $ } from './dom.js';
+import { initScales, stopScales } from './scalesview.js';
+import { initSongs, draw as drawSongs } from './songsview.js';
+import { initPlayer, openPlayer, stopPlayer } from './player.js';
+
+function show(view) {
+  stopScales();
+  stopPlayer();
+  state.view = view;
+  save();
+  for (const v of ['scales', 'songs', 'player']) $('v-' + v).hidden = v !== view;
+  document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === view));
+  scrollTo(0, 0);
+  if (view === 'songs') drawSongs();
+  if (view === 'player') openPlayer();
+}
+
+initScales();
+initSongs();
+initPlayer();
+document.querySelectorAll('nav button').forEach((b) => { b.onclick = () => show(b.dataset.view); });
+show(state.view);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopScales(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.warn);

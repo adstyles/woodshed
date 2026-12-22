@@ -1,0 +1,63 @@
+// [artist, title, tuning, level 1-3, what you get from learning it]
+const LIST = [
+  ['Radiohead', 'Creep', 'Standard', 1, 'Four barre chords, picked one string at a time.'],
+  ['Radiohead', 'High and Dry', 'Standard', 1, 'Three easy chord shapes and a steady strum.'],
+  ['Radiohead', 'Fake Plastic Trees', 'Standard', 1, 'Open chords that build from quiet to loud.'],
+  ['Radiohead', 'Karma Police', 'Standard', 2, 'Quick, satisfying chord changes on acoustic.'],
+  ['Radiohead', 'No Surprises', 'Standard', 2, 'One bell-like picking pattern. Many players use a high capo.'],
+  ['Radiohead', 'Street Spirit (Fade Out)', 'Standard', 2, 'Non-stop picking around A minor. Great for right-hand stamina.'],
+  ['Radiohead', 'Weird Fishes/Arpeggi', 'Standard', 2, 'Interlocking arpeggios. Fun to loop slowly.'],
+  ['Radiohead', 'Just', 'Standard', 3, 'A riff that climbs the whole neck in octaves.'],
+  ['Radiohead', 'Paranoid Android', 'Standard', 3, 'Several songs in one: fingerpicking, a big riff and a wild solo.'],
+  ['The Beatles', 'Come Together', 'Standard', 1, 'A simple, heavy groove.'],
+  ['The Beatles', 'Norwegian Wood', 'Capo 2', 1, 'Melody and chords in one hand. Uses the Mixolydian sound.'],
+  ['The Beatles', 'Let It Be', 'Standard', 2, 'The solo is a lesson in the C major pentatonic.'],
+  ['The Beatles', 'Day Tripper', 'Standard', 2, 'One of the great riffs, with a good finger stretch.'],
+  ['The Beatles', 'Here Comes the Sun', 'Capo 7', 2, 'Picking a melody out of open chord shapes.'],
+  ['The Beatles', 'Dear Prudence', 'Drop D', 2, 'Fingerpicking over a steady low D.'],
+  ['The Beatles', 'Something', 'Standard', 2, 'Slow, singing lead lines with bends.'],
+  ['The Beatles', 'Blackbird', 'Standard', 3, 'Two-note shapes sliding along the neck. Sounds harder than it is.'],
+  ['Rage Against the Machine', 'Guerrilla Radio', 'Drop D', 1, 'A short, punchy drop D riff.'],
+  ['Rage Against the Machine', 'Killing in the Name', 'Drop D', 2, 'Several great riffs, all about timing and muting.'],
+  ['Rage Against the Machine', 'Bombtrack', 'Standard', 2, 'A fast minor pentatonic riff. Good after shape 1.'],
+  ['Rage Against the Machine', 'Bulls on Parade', 'Standard', 2, 'Tight funk rhythm with a wah pedal.'],
+  ['Rage Against the Machine', 'Wake Up', 'Drop D', 2, 'Slow, heavy riffs with room to breathe.'],
+  ['Pixies', 'Where Is My Mind?', 'Standard', 1, 'Four chords and an unforgettable lead line.'],
+  ['The Smashing Pumpkins', 'Today', 'Standard', 1, 'A sparkling opening lick, then a wall of chords.'],
+  ['The Smashing Pumpkins', '1979', 'Standard', 2, 'Droning chords and a hypnotic pulse.'],
+  ['Jeff Buckley', 'Hallelujah', 'Capo 5', 3, 'Beautiful fingerpicked chords.'],
+  ['Audioslave', 'Like a Stone', 'Standard', 2, 'Moody verse part and a very playable Tom Morello solo.'],
+  ['Tool', 'Sober', 'Drop D', 2, 'Hypnotic drop D riffing.'],
+  ['Queens of the Stone Age', 'No One Knows', 'C standard', 2, 'A bouncing riff, tuned two whole steps down.'],
+  ['Soundgarden', 'Black Hole Sun', 'Drop D', 2, 'Swirling arpeggios and odd, lovely chords.'],
+  ['The Kinks', 'You Really Got Me', 'Standard', 1, 'The power chord riff that started it all.'],
+  ['Big Star', 'Thirteen', 'Standard', 2, 'Gentle fingerpicking, close to the Beatles.'],
+  ['Elliott Smith', 'Between the Bars', 'D standard', 2, 'Soft waltz with rich moving chords.'],
+  ['Cream', 'Sunshine of Your Love', 'Standard', 1, 'The blues scale as a riff.'],
+  ['Nirvana', 'Come as You Are', 'D standard', 1, 'A two-string riff you can learn today.'],
+  ['The White Stripes', 'Seven Nation Army', 'Standard', 1, 'One string is enough. The record uses open A for slide.'],
+  ['Arctic Monkeys', 'Do I Wanna Know?', 'Standard', 1, 'A slow, stomping minor riff.'],
+  ['Muse', 'Plug In Baby', 'Standard', 3, 'A fast harmonic minor riff. Loop it slowly first.'],
+  ['The Strokes', 'Reptilia', 'Standard', 2, 'Two clear guitar parts and a clean solo.'],
+  ['Red Hot Chili Peppers', "Can't Stop", 'Standard', 2, 'Funk riff with muted strings between the notes.'],
+];
+export const SONGS = LIST.map(([artist, title, tuning, level, tip]) => ({ id: artist + '|' + title, artist, title, tuning, level, tip }));
+
+// [band, because you like, why, start with]
+export const BANDS = [
+  ['Pixies', 'Radiohead', 'Quiet verses, loud choruses, simple parts.', 'Where Is My Mind?'],
+  ['The Smashing Pumpkins', 'Radiohead', 'Layered 90s guitars with big melodies.', 'Today'],
+  ['Jeff Buckley', 'Radiohead', 'Gorgeous chords and an influence on The Bends.', 'Hallelujah'],
+  ['Muse', 'Radiohead', 'Dramatic, riff-heavy and a workout for the fingers.', 'Plug In Baby'],
+  ['Audioslave', 'Rage Against the Machine', "Tom Morello's next band, with Chris Cornell singing.", 'Like a Stone'],
+  ['Tool', 'Rage Against the Machine', 'Heavy, patient, rhythmic drop D riffs.', 'Sober'],
+  ['Queens of the Stone Age', 'Rage Against the Machine', 'Dry, bouncing, slightly strange riffs.', 'No One Knows'],
+  ['Soundgarden', 'Rage Against the Machine', 'Heavy riffs with unusual chords and tunings.', 'Black Hole Sun'],
+  ['The Kinks', 'The Beatles', 'Sharp 60s songwriting and raw riffs.', 'You Really Got Me'],
+  ['Big Star', 'The Beatles', 'Chiming guitar pop that shaped a lot of indie rock.', 'Thirteen'],
+  ['Elliott Smith', 'The Beatles', 'Beatles harmony on one quiet acoustic guitar.', 'Between the Bars'],
+  ['Cream', 'The Beatles', 'Blues scale riffs and solos from Eric Clapton.', 'Sunshine of Your Love'],
+].map(([name, like, why, start]) => ({ name, like, why, start }));
+
+export const tabLink = (q) => 'https://www.songsterr.com/?pattern=' + encodeURIComponent(q);
+export const listenLink = (q) => 'https://open.spotify.com/search/' + encodeURIComponent(q);

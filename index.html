@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Woodshed</title>
+<meta name="description" content="Learn guitar scales and songs. Scale shapes you can see and hear, a song list, and a tab player that slows down and loops.">
+<meta name="theme-color" content="#2b1a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section class="view" id="v-scales">
+    <h1 hidden>Scales</h1>
+    <div class="plate">
+      <div class="pick">
+        <label class="caps">Key<select id="key"></select></label>
+        <label class="caps">Scale<select id="scale"></select></label>
+      </div>
+      <div class="shapes" id="shapes" role="group" aria-label="Shape" style="margin-top:12px"></div>
+    </div>
+    <div class="neck" id="neck"></div>
+    <div class="tab" id="tab"></div>
+    <div class="plate transport">
+      <div class="row">
+        <button class="btn grow" id="run">▶ Play it</button>
+        <button class="btn grow" id="jam">▶ Jam along</button>
+      </div>
+      <div class="row">
+        <button class="btn sq" id="slower" aria-label="Slower">−</button>
+        <div class="speed"><span id="bpm">80</span><small>beats a minute</small></div>
+        <button class="btn sq" id="faster" aria-label="Faster">+</button>
+        <button class="btn" id="click" aria-pressed="true">Click</button>
+        <button class="btn" id="names" aria-pressed="false">Names</button>
+      </div>
+    </div>
+    <p class="read" id="about"></p>
+  </section>
+
+  <section class="view" id="v-songs" hidden>
+    <h1 hidden>Songs</h1>
+    <div class="plate">
+      <div class="wrap" id="filters" role="group" aria-label="Show"></div>
+      <input type="text" id="find" placeholder="Search songs, bands or tunings" aria-label="Search songs, bands or tunings" style="margin-top:12px">
+    </div>
+    <div class="view" id="songs"></div>
+  </section>
+
+  <section class="view" id="v-player" hidden>
+    <h1 hidden>Player</h1>
+    <div class="plate">
+      <div class="row">
+        <select id="file" class="grow" aria-label="Tab" style="margin:0"></select>
+        <button class="btn" id="add">Add tab</button>
+        <input type="file" id="picker" hidden>
+      </div>
+      <div class="row" id="trackrow" style="margin-top:10px">
+        <select id="track" class="grow" aria-label="Instrument" style="margin:0"></select>
+        <button class="btn" id="mute" aria-pressed="false">Mute it</button>
+        <button class="btn" id="remove" aria-label="Remove this tab">✕</button>
+      </div>
+    </div>
+    <p class="read" id="hint">Add a Guitar Pro file to play it here. You can download them free from <a href="https://gprotab.net/" target="_blank" rel="noopener" style="color:var(--amber)">GProTab</a>. Files stay on this phone.</p>
+    <div id="sheet"></div>
+    <div class="plate transport" id="deck">
+      <div class="row" id="looprow" hidden>
+        <div class="stepper"><button class="btn" data-loop="from" data-d="-1" aria-label="Loop start earlier">−</button><output id="from"></output><button class="btn" data-loop="from" data-d="1" aria-label="Loop start later">+</button></div>
+        <div class="stepper"><button class="btn" data-loop="to" data-d="-1" aria-label="Loop end earlier">−</button><output id="to"></output><button class="btn" data-loop="to" data-d="1" aria-label="Loop end later">+</button></div>
+      </div>
+      <div class="row">
+        <button class="btn sq" id="play" aria-label="Play">▶</button>
+        <button class="btn sq" id="pslow" aria-label="Slower">−</button>
+        <div class="speed"><span id="pspeed">100%</span><small id="pbpm">speed</small></div>
+        <button class="btn sq" id="pfast" aria-label="Faster">+</button>
+        <button class="btn" id="loop" aria-pressed="false">Loop</button>
+        <button class="btn" id="pclick" aria-pressed="false">Click</button>
+      </div>
+      <button class="btn" id="build" aria-pressed="false" hidden>Speed up 5% each time round</button>
+    </div>
+  </section>
+</main>
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" data-view="scales">Scales</button>
+  <button role="tab" data-view="songs">Songs</button>
+  <button role="tab" data-view="player">Player</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
