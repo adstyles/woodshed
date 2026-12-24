@@ -20,7 +20,7 @@ async function boot() {
   const at = window.alphaTab;
   api = new at.AlphaTabApi($('sheet'), {
     core: { fontDirectory: new URL('vendor/alphatab/font/', location).href, scriptFile: new URL('vendor/alphatab/alphaTab.min.js', location).href },
-    display: { layoutMode: 'page', staveProfile: 'Tab', scale: 0.95, resources: { mainGlyphColor: '#241a12', secondaryGlyphColor: '#8a7a5a', staffLineColor: '#a8966c', barSeparatorColor: '#6d5a38', barNumberColor: '#a03020' } },
+    display: { layoutMode: 'page', staveProfile: 'Tab', scale: 0.95, resources: { mainGlyphColor: '#111111', secondaryGlyphColor: '#777777', staffLineColor: '#a0a0a0', barSeparatorColor: '#555555', barNumberColor: '#555555' } },
     notation: { rhythmMode: 'ShowWithBars', elements: { scoreTitle: false, scoreSubTitle: false, scoreArtist: false, scoreAlbum: false, scoreWords: false, scoreMusic: false, scoreWordsAndMusic: false, scoreCopyright: false, guitarTuning: true } },
     player: { playerMode: 'EnabledSynthesizer', soundFont: new URL('vendor/alphatab/soundfont/sonivox.sf3', location).href, scrollElement: document.documentElement, scrollOffsetY: -80, scrollMode: 'Off', enableUserInteraction: true },
   });
