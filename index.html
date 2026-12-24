@@ -5,89 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodshed</title>
 <meta name="description" content="Learn guitar scales and songs. Scale shapes you can see and hear, a song list, and a tab player that slows down and loops.">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#0c0c0c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style/amp.css">
+<link rel="icon" href="icons/clean-icon-192.png">
+<link rel="apple-touch-icon" href="icons/clean-icon-192.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="amp">
+<body>
 <main id="app">
   <section class="view" id="v-scales">
     <h1 hidden>Scales</h1>
-    <div class="plate amp-plate">
-      <div class="pick">
-        <label class="caps">Key<select id="key"></select></label>
-        <label class="caps">Scale<select id="scale"></select></label>
+    <div class="group">
+      <div class="title">
+        <select id="key" aria-label="Key"></select>
+        <select id="scale" aria-label="Scale"></select>
       </div>
-      <div class="shapes" id="shapes" role="group" aria-label="Shape" style="margin-top:12px"></div>
+      <p class="read" id="about"></p>
     </div>
+    <div class="shapes" id="shapes" role="group" aria-label="Shape"></div>
     <div class="neck" id="neck"></div>
     <div class="tab" id="tab"></div>
-    <div class="plate amp-plate transport">
+    <div class="group">
       <div class="row">
-        <button class="btn amp-btn grow" id="run">▶ Play it</button>
-        <button class="btn amp-btn grow" id="jam">▶ Jam along</button>
+        <button class="btn grow" id="run">Play</button>
+        <button class="btn grow" id="jam">Jam along</button>
       </div>
       <div class="row">
-        <button class="btn amp-btn sq" id="slower" aria-label="Slower">−</button>
-        <div class="speed"><span id="bpm">80</span><small>beats a minute</small></div>
-        <button class="btn amp-btn sq" id="faster" aria-label="Faster">+</button>
-        <button class="btn amp-btn" id="click" aria-pressed="true">Click</button>
-        <button class="btn amp-btn" id="names" aria-pressed="false">Names</button>
+        <button class="btn sq" id="slower" aria-label="Slower">−</button>
+        <div class="speed"><span id="bpm">80</span><small>bpm</small></div>
+        <button class="btn sq" id="faster" aria-label="Faster">+</button>
+        <button class="btn" id="click" aria-pressed="true">Click</button>
+        <button class="btn" id="names" aria-pressed="false">Names</button>
       </div>
     </div>
-    <p class="read" id="about"></p>
   </section>
 
   <section class="view" id="v-songs" hidden>
     <h1 hidden>Songs</h1>
-    <div class="plate amp-plate">
-      <div class="wrap" id="filters" role="group" aria-label="Show"></div>
-      <input type="text" id="find" placeholder="Search songs, bands or tunings" aria-label="Search songs, bands or tunings" style="margin-top:12px">
+    <div class="group">
+      <div class="filters" id="filters" role="group" aria-label="Show"></div>
+      <input type="text" id="find" placeholder="Search songs, bands or tunings" aria-label="Search songs, bands or tunings">
     </div>
     <div class="view" id="songs"></div>
   </section>
 
   <section class="view" id="v-player" hidden>
     <h1 hidden>Player</h1>
-    <div class="plate amp-plate">
+    <div class="group">
       <div class="row">
-        <select id="file" class="grow" aria-label="Tab" style="margin:0"></select>
-        <button class="btn amp-btn" id="add">Add tab</button>
+        <select id="file" class="grow" aria-label="Tab"></select>
+        <button class="btn" id="add">Add tab</button>
         <input type="file" id="picker" hidden>
       </div>
-      <div class="row" id="trackrow" style="margin-top:10px">
-        <select id="track" class="grow" aria-label="Instrument" style="margin:0"></select>
-        <button class="btn amp-btn" id="mute" aria-pressed="false">Mute it</button>
-        <button class="btn amp-btn" id="remove" aria-label="Remove this tab">✕</button>
+      <div class="row" id="trackrow">
+        <select id="track" class="grow" aria-label="Instrument"></select>
+        <button class="btn" id="mute" aria-pressed="false">Mute it</button>
+        <button class="btn" id="remove" aria-label="Remove this tab">✕</button>
       </div>
     </div>
-    <p class="read" id="hint">Add a Guitar Pro file to play it here. You can download them free from <a href="https://gprotab.net/" target="_blank" rel="noopener" style="color:var(--amp-ink)">GProTab</a>. Files stay on this phone.</p>
+    <p class="read" id="hint">Add a Guitar Pro file to play it here. You can download them free from <a href="https://gprotab.net/" target="_blank" rel="noopener">GProTab</a>. Files stay on this phone.</p>
     <div id="sheet"></div>
-    <div class="plate amp-plate transport" id="deck">
+    <div class="group" id="deck">
       <div class="row" id="looprow" hidden>
-        <div class="stepper"><button class="btn amp-btn" data-loop="from" data-d="-1" aria-label="Loop start earlier">−</button><output id="from"></output><button class="btn amp-btn" data-loop="from" data-d="1" aria-label="Loop start later">+</button></div>
-        <div class="stepper"><button class="btn amp-btn" data-loop="to" data-d="-1" aria-label="Loop end earlier">−</button><output id="to"></output><button class="btn amp-btn" data-loop="to" data-d="1" aria-label="Loop end later">+</button></div>
+        <div class="stepper"><button class="btn" data-loop="from" data-d="-1" aria-label="Loop start earlier">−</button><output id="from"></output><button class="btn" data-loop="from" data-d="1" aria-label="Loop start later">+</button></div>
+        <div class="stepper"><button class="btn" data-loop="to" data-d="-1" aria-label="Loop end earlier">−</button><output id="to"></output><button class="btn" data-loop="to" data-d="1" aria-label="Loop end later">+</button></div>
       </div>
       <div class="row">
-        <button class="btn amp-btn sq" id="play" aria-label="Play">▶</button>
-        <button class="btn amp-btn sq" id="pslow" aria-label="Slower">−</button>
+        <button class="btn sq" id="play" aria-label="Play">▶</button>
+        <button class="btn sq" id="pslow" aria-label="Slower">−</button>
         <div class="speed"><span id="pspeed">100%</span><small id="pbpm">speed</small></div>
-        <button class="btn amp-btn sq" id="pfast" aria-label="Faster">+</button>
-        <button class="btn amp-btn" id="loop" aria-pressed="false">Loop</button>
-        <button class="btn amp-btn" id="pclick" aria-pressed="false">Click</button>
+        <button class="btn sq" id="pfast" aria-label="Faster">+</button>
+        <button class="btn" id="loop" aria-pressed="false">Loop</button>
+        <button class="btn" id="pclick" aria-pressed="false">Click</button>
       </div>
-      <button class="btn amp-btn" id="build" aria-pressed="false" hidden>Speed up 5% each time round</button>
+      <button class="btn" id="build" aria-pressed="false" hidden>Speed up 5% each time round</button>
     </div>
   </section>
 </main>
 <nav role="tablist" aria-label="Sections">
-  <button class="amp-btn" role="tab" data-view="scales">Scales</button>
-  <button class="amp-btn" role="tab" data-view="songs">Songs</button>
-  <button class="amp-btn" role="tab" data-view="player">Player</button>
+  <button role="tab" data-view="scales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="9" cy="18" r="2.2" fill="currentColor"/></svg>Scales</button>
+  <button role="tab" data-view="songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Songs</button>
+  <button role="tab" data-view="player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Player</button>
 </nav>
 <div id="toast" role="status" hidden></div>
 <script type="module" src="app.js"></script>

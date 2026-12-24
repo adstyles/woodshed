@@ -19,19 +19,17 @@ function drawNeck() {
   const y = (s) => top + (5 - s) * sh;          // low E at the bottom, the same way up as tab
   const x = (f) => (f === 0 ? left / 2 : left + (f - lo + 0.5) * fw);
   const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: whole ? W : '100%', role: 'group', 'aria-label': 'Guitar neck, low E string at the bottom' });
-  g.append(svg('rect', { x: left, y: 8, width: W - left, height: sh * 5 + 32, fill: '#1d1d1d' }));
-  for (let i = 0; i < 14; i++) g.append(svg('rect', { x: left, y: 10 + i * 14.5, width: W - left, height: 3 + (i * 7) % 5, fill: i % 2 ? '#262626' : '#161616', opacity: 0.55 }));
   for (let f = lo; f <= hi; f++) {
     const cy = top + sh * 2.5;
-    if ([3, 5, 7, 9, 15, 17, 19, 21].includes(f)) g.append(svg('circle', { cx: x(f), cy, r: 7, fill: '#8c8c8c', opacity: 0.55 }));
-    if (f === 12) for (const d of [-1, 1]) g.append(svg('circle', { cx: x(f), cy: cy + d * sh, r: 7, fill: '#8c8c8c', opacity: 0.55 }));
-    g.append(svg('line', { x1: left + (f - lo + 1) * fw, x2: left + (f - lo + 1) * fw, y1: 8, y2: sh * 5 + 40, stroke: '#9a9a9a', 'stroke-width': 3 }));
-    const t = svg('text', { x: x(f), y: H - 12, fill: '#e6e6e6', 'font-size': 15 });
+    if ([3, 5, 7, 9, 15, 17, 19, 21].includes(f)) g.append(svg('circle', { cx: x(f), cy, r: 7, fill: '#222' }));
+    if (f === 12) for (const d of [-1, 1]) g.append(svg('circle', { cx: x(f), cy: cy + d * sh, r: 7, fill: '#222' }));
+    g.append(svg('line', { x1: left + (f - lo + 1) * fw, x2: left + (f - lo + 1) * fw, y1: 8, y2: sh * 5 + 40, stroke: '#333', 'stroke-width': 1.5 }));
+    const t = svg('text', { x: x(f), y: H - 12, class: 'fretno' });
     t.textContent = f;
     g.append(t);
   }
-  g.append(svg('line', { x1: left, x2: left, y1: 8, y2: sh * 5 + 40, stroke: lo === 1 ? '#f2f2f2' : '#9a9a9a', 'stroke-width': lo === 1 ? 7 : 3 }));
-  OPEN.forEach((_, s) => g.append(svg('line', { x1: 0, x2: W, y1: y(s), y2: y(s), stroke: s < 3 ? '#8f8f8f' : '#d6d6d6', 'stroke-width': 3.4 - s * 0.45 })));
+  g.append(svg('line', { x1: left, x2: left, y1: 8, y2: sh * 5 + 40, stroke: lo === 1 ? '#f5f5f5' : '#333', 'stroke-width': lo === 1 ? 4 : 1.5 }));
+  OPEN.forEach((_, s) => g.append(svg('line', { x1: 0, x2: W, y1: y(s), y2: y(s), stroke: '#6b6b6b', 'stroke-width': 2.6 - s * 0.35 })));
   notes.forEach((n, i) => {
     const t = svg('text', { x: x(n.fret), y: y(n.string) + 1 });
     t.textContent = label(n);
@@ -77,8 +75,8 @@ export function stopScales() {
   queue = [];
   cancelAnimationFrame(raf);
   light();
-  $('run').textContent = '▶ Play it';
-  $('jam').textContent = '▶ Jam along';
+  $('run').textContent = 'Play';
+  $('jam').textContent = 'Jam along';
   $('run').classList.remove('on');
   $('jam').classList.remove('on');
   stayAwake(false);
@@ -90,7 +88,7 @@ function start(which) {
   stopScales();
   audio();
   mode = which;
-  $(which).textContent = '■ Stop';
+  $(which).textContent = 'Stop';
   $(which).classList.add('on');
   stayAwake(true);
   if (which === 'run') {
@@ -119,7 +117,7 @@ function draw() {
   const id = state.scale;
   if (state.shape >= shapeCount(id)) state.shape = 0;
   notes = state.shape === ALL ? wholeNeck(state.root, id) : shape(state.root, id, state.shape);
-  const btn = (n, text, wide) => el('button', { className: 'btn amp-btn' + (wide ? ' wide' : '') + (state.shape === n ? ' on' : ''), textContent: text,
+  const btn = (n, text, wide) => el('button', { className: 'btn' + (wide ? ' wide' : '') + (state.shape === n ? ' on' : ''), textContent: text,
     'aria-pressed': state.shape === n, 'aria-label': wide ? 'Whole neck' : 'Shape ' + text, onclick: () => change({ shape: n }) });
   $('shapes').replaceChildren(...Array.from({ length: shapeCount(id) }, (_, n) => btn(n, String(n + 1))), btn(ALL, 'Neck', true));
   $('about').textContent = SCALES[id].about;

@@ -9,4 +9,4 @@ A phone app for learning guitar scales and songs. Plain HTML, CSS and JavaScript
 Run it with `python3 -m http.server` and test the scale shapes with `npm test`.
 After changing any file, bump `CACHE` in `sw.js` so installed phones update.
 
-Tab display and playback: [alphaTab](https://github.com/CoderLine/alphaTab) (MPL-2.0), with the Bravura font (OFL) and Sonivox sound bank (Apache-2.0). Licences are in `vendor/alphatab`.
+Tab display and playback: [alphaTab](https://github.com/CoderLine/alphaTab) (MPL-2.0), with the Bravura music font (OFL) and Sonivox sound bank (Apache-2.0). Licences are in `vendor/alphatab`. Text is set in Geist (OFL).

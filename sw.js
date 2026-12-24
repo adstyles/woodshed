@@ -1,8 +1,8 @@
 // Offline support. Bump the version when any file changes.
 // The tuner is served from the same address, so only ever touch caches that start with "woodshed-".
-const CACHE = 'woodshed-v2';
-const FILES = ['./', 'index.html', 'style.css', 'style/amp.css', 'style/tolex.png', 'app.js', 'dom.js', 'store.js', 'scales.js', 'scalesview.js', 'songs.js', 'songsview.js', 'audio.js', 'player.js',
-  'manifest.webmanifest', 'fonts/oswald.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const CACHE = 'woodshed-v3';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'dom.js', 'store.js', 'scales.js', 'scalesview.js', 'songs.js', 'songsview.js', 'audio.js', 'player.js',
+  'manifest.webmanifest', 'fonts/geist.woff2', 'icons/clean-icon-192.png', 'icons/clean-icon-512.png', 'icons/clean-icon-maskable-512.png',
   'vendor/alphatab/alphaTab.min.js', 'vendor/alphatab/font/Bravura.woff2', 'vendor/alphatab/soundfont/sonivox.sf3'];
 const fill = () => caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))));
 

@@ -12,7 +12,6 @@ function show(view) {
   for (const v of ['scales', 'songs', 'player']) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav button').forEach((b) => {
     b.setAttribute('aria-selected', b.dataset.view === view);
-    b.classList.toggle('on', b.dataset.view === view);
   });
   scrollTo(0, 0);
   if (view === 'songs') drawSongs();

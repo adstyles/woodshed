@@ -6,7 +6,7 @@ const STATUS = [['want', 'To learn'], ['learning', 'Learning'], ['done', 'Can pl
 const LEVEL = ['', 'Easier', 'Medium', 'Harder'];
 let filter = 'all', openId = null;
 
-const link = (text, href) => el('a', { className: 'btn amp-btn', textContent: text, href, target: '_blank', rel: 'noopener' });
+const link = (text, href) => el('a', { className: 'btn', textContent: text, href, target: '_blank', rel: 'noopener' });
 const links = (q) => el('div', { className: 'wrap' }, link('Open tab', tabLink(q)), link('Listen', listenLink(q)));
 
 function setStatus(id, s) {
@@ -25,13 +25,13 @@ function songCard(s) {
     el('small', { textContent: said || '' })));
   if (open) {
     const picks = STATUS.map(([k, text]) => {
-      const b = el('button', { className: 'btn amp-btn', textContent: text, onclick: () => setStatus(s.id, k) });
+      const b = el('button', { className: 'btn', textContent: text, onclick: () => setStatus(s.id, k) });
       toggle(b, now === k);
       return b;
     });
     const more = el('div', { className: 'more' }, el('div', { className: 'wrap' }, ...picks), links(s.artist + ' ' + s.title));
     if (s.tip) more.prepend(el('p', { className: 'read', textContent: s.tip }));
-    if (s.mine) more.append(el('button', { className: 'btn amp-btn', textContent: 'Remove from my songs', onclick: () => {
+    if (s.mine) more.append(el('button', { className: 'btn', textContent: 'Remove from my songs', onclick: () => {
       state.mine = state.mine.filter((m) => m.id !== s.id);
       delete state.status[s.id];
       save(); draw();
@@ -47,7 +47,7 @@ function bandCard(b) {
     el('span', { className: 'grow' }, el('b', { textContent: b.name }), el('small', { textContent: b.why }))));
   if (open) {
     const song = SONGS.find((s) => s.artist === b.name && s.title === b.start);
-    const want = el('button', { className: 'btn amp-btn', textContent: state.status[song.id] ? 'On your list' : 'Add to my list', disabled: !!state.status[song.id], onclick: () => setStatus(song.id, 'want') });
+    const want = el('button', { className: 'btn', textContent: state.status[song.id] ? 'On your list' : 'Add to my list', disabled: !!state.status[song.id], onclick: () => setStatus(song.id, 'want') });
     card.append(el('div', { className: 'more' }, el('p', { className: 'read', textContent: `Start with ${b.start}${/[?!]$/.test(b.start) ? '' : '.'} ${song.tip}` }), links(b.name + ' ' + b.start), want));
   }
   return card;
@@ -56,7 +56,7 @@ function bandCard(b) {
 function addForm(q) {
   const title = el('input', { type: 'text', placeholder: 'Song', value: q, 'aria-label': 'Song' });
   const artist = el('input', { type: 'text', placeholder: 'Band', 'aria-label': 'Band' });
-  return el('div', { className: 'plate amp-plate view' }, title, artist, el('button', { className: 'btn amp-btn', textContent: 'Add to my list', onclick: () => {
+  return el('div', { className: 'view form' }, title, artist, el('button', { className: 'btn', textContent: 'Add to my list', onclick: () => {
     const t = title.value.trim(), a = artist.value.trim();
     if (!t) return title.focus();
     addSong(a || 'Unknown band', t, 'want');
@@ -79,7 +79,7 @@ export function draw() {
   const all = [...state.mine, ...SONGS], count = (k) => all.filter((s) => state.status[s.id] === k).length;
   const tabs = [['all', 'All'], ...STATUS.map(([k, t]) => [k, t + (count(k) ? ' ' + count(k) : '')]), ['bands', 'New bands']];
   $('filters').replaceChildren(...tabs.map(([k, t]) => {
-    const b = el('button', { className: 'btn amp-btn', textContent: t, onclick: () => { filter = k; openId = null; draw(); } });
+    const b = el('button', { className: 'btn', textContent: t, onclick: () => { filter = k; openId = null; draw(); } });
     toggle(b, filter === k);
     return b;
   }));
