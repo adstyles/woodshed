@@ -12,6 +12,14 @@ export function svg(tag, attrs = {}, ...kids) {
   return e;
 }
 export function toggle(btn, on) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); }
+export const hush = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+export function say(text) {
+  if (!('speechSynthesis' in window)) return;
+  hush();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = navigator.language.startsWith('en') ? navigator.language : 'en-GB';
+  speechSynthesis.speak(u);
+}
 let timer;
 export function toast(text) {
   $('toast').textContent = text;

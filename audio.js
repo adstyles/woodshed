@@ -51,6 +51,15 @@ export function pluck(midi, when = 0, gain = 0.6, length = 2) {
   return src;
 }
 
+// Makes the string sounds ahead of time, so the first strum isn't late.
+export const warm = (midis) => midis.forEach(pluckBuffer);
+
+// Down goes from the low strings to the high ones. Up comes back lighter and only catches the high strings.
+export function strum(midis, when, down, length) {
+  const strings = down ? midis : midis.slice(-4).reverse();
+  strings.forEach((m, k) => pluck(m, when + k * (down ? 0.012 : 0.009), down ? 0.3 : 0.22, length));
+}
+
 function hit(when, freq, q, gain, decay) {
   if (!noise) {
     noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
@@ -75,6 +84,10 @@ export function tone(when, from, to, gain, decay) {
   o.start(when); o.stop(when + decay);
 }
 export const click = (t, strong) => tone(t, strong ? 1760 : 1175, strong ? 1700 : 1150, 0.25, 0.05);
+// The same strum with the left hand muting the strings.
+export function scratch(when, down) {
+  for (let k = 0; k < (down ? 5 : 3); k++) hit(when + k * 0.01, down ? 500 + k * 260 : 2300 - k * 300, 1.4, down ? 0.4 : 0.3, 0.07);
+}
 export const kick = (t) => tone(t, 140, 45, 0.8, 0.22);
 export const snare = (t) => hit(t, 1900, 0.6, 0.55, 0.16);
 export const hat = (t) => hit(t, 9000, 1.2, 0.18, 0.05);

@@ -1,7 +1,7 @@
 import { CHORDS, LEVELS, TIMES, ROUND, chordShape, findNote, questions, shuffle, spell, spoken } from './quiz.js';
 import { audio, pluck } from './audio.js';
 import { state, save } from './store.js';
-import { $, el, toggle, stayAwake } from './dom.js';
+import { $, el, toggle, stayAwake, say, hush } from './dom.js';
 import { neck } from './neck.js';
 
 let round = null, at = 0, missed = [], raf = 0, asking = false, shown = null;
@@ -12,13 +12,7 @@ const STRING = { a: 'A', e: 'low E' };
 const title = (q) => (q.type ? q.name + CHORDS[q.type].name : q.name);
 const where = (q) => (q.type ? `Root on the ${STRING[q.from]} string` : q.string === null ? 'On all six strings' : `On the ${q.string ? 'A' : 'low E'} string`);
 
-function speak(text) {
-  if (!state.voice || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = navigator.language.startsWith('en') ? navigator.language : 'en-GB';
-  speechSynthesis.speak(u);
-}
+const speak = (text) => { if (state.voice) say(text); };
 
 function screen(name) {
   scrollTo(0, 0);
@@ -39,7 +33,7 @@ function drawSetup() {
 function halt() {
   cancelAnimationFrame(raf);
   asking = false;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  hush();
 }
 
 export function stopQuiz() {
