@@ -1,7 +1,9 @@
 // Small settings live in localStorage, tab files in IndexedDB. Nothing leaves the phone.
 const KEY = 'woodshed';
 export const state = Object.assign(
-  { view: 'scales', root: 9, scale: 'minorPent', shape: 0, bpm: 80, click: true, names: false, quiz: 'first', quizSecs: {}, quizBest: {}, voice: true, quizNames: false, status: {}, mine: [], file: 'demo' },
+  { view: 'scales', root: 9, scale: 'minorPent', shape: 0, bpm: 80, click: true, names: false, quiz: 'first', quizSecs: {}, quizBest: {}, voice: true, quizNames: false,
+    strumPattern: 0, strumMine: [true, false, true, true, false, true, true, false], strumBpm: 60, strumChords: 'muted', strumCalls: 'off', strumClick: true, strumSound: true,
+    status: {}, mine: [], file: 'demo' },
   JSON.parse(localStorage.getItem(KEY) || '{}'));
 export const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
